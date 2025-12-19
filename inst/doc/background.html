@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>The AMBI index</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+<style type="text/css">
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}
+</style>
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">The AMBI index</h1>
+
+
+
+<p>The basis of the AMBI index is that soft-bottom macrofauna are
+divided into groups according to their sensitivity to increasing
+environmental stress. The distribution of counts of individuals or
+relative abundance between the different groups is used to calculate a
+quantitative measure of the ecological quality of the benthic
+environment.</p>
+<div id="species-groups" class="section level3">
+<h3>Species Groups</h3>
+<p>Input to the <code>AMBI()</code> function is a dataframe of species
+counts with optional grouping variables, e.g. station or replicate IDs.
+The function matches species names in the input data with names in the
+AMBI species list, in order to categorise the observed species according
+to the AMBI method. The tool then calculates the <code>AMBI</code> index
+resulting from the distribution of individuals between the groups.</p>
+<p>The AMBI species list gives the groups (I, II, III, IV, V) in which
+each species is classified, as described by <span class="citation">Borja, Franco, and Pérez (<a href="#ref-BORJA20001100">2000</a>)</span>.</p>
+<ul>
+<li><em>Group I</em><br />
+Species very sensitive to organic enrichment and present under
+unpolluted conditions (initial state). They include the specialist
+carnivores and some deposit- feeding <em>tubicolous
+polychaetes</em>.</li>
+<li><em>Group II</em><br />
+Species indifferent to enrichment, always present in low densities with
+non-significant variations with time (from initial state, to slight
+unbalance). These include suspension feeders, less selective carnivores
+and scavengers.</li>
+<li><em>Group III</em><br />
+Species tolerant to excess organic matter enrichment. These species may
+occur under normal conditions, but their populations are stimulated by
+organic enrichment (slight unbalance situations). They are surface
+deposit-feeding species, as <em>tubicolous spionids</em>.</li>
+<li><em>Group IV</em><br />
+Second-order opportunistic species (slight to pronounced unbalanced
+situations). Mainly small sized <em>polychaetes</em>: subsurface
+deposit-feeders, such as <em>cirratulids</em>.</li>
+<li><em>Group V</em><br />
+First-order opportunistic species (pronounced unbalanced situations).
+These are deposit- feeders, which proliferate in reduced sediments.</li>
+</ul>
+<p>The list of species and their groups has been updated several times
+by the authors of the AMBI software. The version of the list used here
+is from 8. October 2024.</p>
+<p>After calculating the fractions <span class="math inline">\(f_i\)</span> of all individuals belonging to each
+group <span class="math inline">\(i \in{}  \{I, II, III, IV,
+V\}\)</span>, then the index is given by:</p>
+<p><span class="math display">\[ AMBI = 0.0 * f_{I} + 1.5 * f_{II} + 3 *
+f_{III} + 4.5 * f_{IV} + 6 * f_{V} \]</span></p>
+<p>So, the greater the proportion of sensitive species, the lower the
+resulting AMBI index. A sample consisting 100% of species from the most
+sensitive category (Group I) will have an AMBI index of 0.0. A
+population consisting entirely of species from Group V will have an
+index of 6.0.</p>
+</div>
+<div id="m-ambi---the-multivariate-ambi-index" class="section level2">
+<h2>M-AMBI - the multivariate AMBI index</h2>
+<p><code>MAMBI()</code> calculates M-AMBI the multivariate AMBI index,
+based on the three separate species diversity metrics:</p>
+<ul>
+<li>AMBI index <em>AMBI</em></li>
+<li>Shannon Wiener diversity index <em>H’</em></li>
+<li>Species richness <em>S</em></li>
+</ul>
+<p>The principles of the M-AMBI index are described by <span class="citation">Muxika, Borja, and Bald (<a href="#ref-MUXIKA200716">2007</a>)</span></p>
+<p><em>“AMBI, richness and diversity, combined with the use, in a
+further development, of factor analysis together with discriminant
+analysis, is presented as an objective tool (named here M-AMBI) in
+assessing ecological quality status”</em></p>
+<p>It is, of course, possible to calculate M-AMBI using data generated
+in other analyses, outside the ambiR package but the <code>AMBI()</code>
+function can conveniently provide all 3 of the metrics used as variables
+in the M-AMBI factorial analysis.</p>
+<ul>
+<li><p>from the input data with values of <em>AMBI</em>, <em>H’</em> and
+<em>S</em>, the variables are first standardized, by subtracting by the
+mean and then dividing by the standard deviation.</p></li>
+<li><p>the analysis requires information on limits for each of the 3
+variables: <em>(a)</em> values corresponding to <em>reference</em> or
+<em>undisturbed</em> conditions. For the Shannon diversity <em>H’</em>
+and species richness <em>S</em>, these are taken as the maximum values
+found in the data. This assumes that some of the observations are from
+<em>undisturbed</em> sites so care should be given and suitable values
+provided by the user if this assumption does not hold. For
+<em>AMBI</em>, the reference condition value used is <code>0</code>,
+unless a different value is specified. <em>(b)</em> default limit values
+corresponding to <em>bad</em> conditions are <code>AMBI = 6</code>,
+<code>H = 0</code> and <code>S = 0</code>.</p></li>
+<li><p>factor analysis (FA) using the principal component analysis
+method on the standardized variables generates 3 factors.</p></li>
+<li><p>the Varimax rotation method is applied to the results of FA. The
+factor scores (<code>x</code>, <code>y</code> and <code>z</code>) are
+the new coordinates of each sampling station in the new factor
+space.</p></li>
+<li><p>These coordinates are used to derive the EQR or M-AMBI values.
+The M-AMBI score is the mean of the distance along the zero to one scale
+in the three dimensions. Depending on specific regional conditions the
+M-AMBI value corresponding to the Good/Moderate and other class
+boundaries can be used to convert M-AMBI values to a normalised EQR
+value where the Good/Moderate boundary is at EQR = 0.6.</p></li>
+</ul>
+</div>
+<div id="ambi-software" class="section level2">
+<h2>AMBI software</h2>
+<p>The AMBI software was developed as a free standalone software to
+allow users to perform AMBI index calculations. Later versions were
+updated to include the multivariate index M-AMBI calculations and
+adjustments to the species list used to assign species to ecological
+groups. The software is maintained and updated by AZTI <a href="https://www.azti.es/en/ambi-international-reference-for-marine-environment-assessment/">https://www.azti.es</a>,
+where the latest version can be downloaded.</p>
+<p>The ambiR package has been extensively tested and gives identical
+results to the AMBI software, as long as the version of species list
+select corresponds to the to the version used by the software.</p>
+</div>
+<div id="references" class="section level2 unnumbered">
+<h2 class="unnumbered">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-BORJA20001100" class="csl-entry">
+Borja, Á, J Franco, and V Pérez. 2000. <span>“A Marine Biotic Index to
+Establish the Ecological Quality of Soft-Bottom Benthos Within European
+Estuarine and Coastal Environments.”</span> <em>Marine Pollution
+Bulletin</em> 40 (12): 1100–1114. <a href="https://doi.org/10.1016/S0025-326X(00)00061-8">https://doi.org/10.1016/S0025-326X(00)00061-8</a>.
+</div>
+<div id="ref-MUXIKA200716" class="csl-entry">
+Muxika, I, Á Borja, and J Bald. 2007. <span>“Using Historical Data,
+Expert Judgement and Multivariate Analysis in Assessing Reference
+Conditions and Benthic Ecological Status, According to the European
+Water Framework Directive.”</span> <em>Marine Pollution Bulletin</em> 55
+(1): 16–29. <a href="https://doi.org/10.1016/j.marpolbul.2006.05.025">https://doi.org/10.1016/j.marpolbul.2006.05.025</a>.
+</div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
